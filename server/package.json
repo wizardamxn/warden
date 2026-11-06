@@ -1,0 +1,35 @@
+{
+  "name": "warden-server",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.7"
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "migrate": "node dist/src/migrate.js",
+    "api": "node dist/src/api.js",
+    "worker": "node dist/src/worker.js",
+    "sample": "node dist/src/sample.js",
+    "test": "npm run build && node --test \"dist/tests/**/*.test.js\""
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.7.4",
+    "@nestjs/core": "^12.7.4",
+    "@nestjs/platform-express": "^12.7.4",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "eslint": "^9.39.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}
