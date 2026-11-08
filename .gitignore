@@ -1,4 +1,5 @@
 .env
+cookies.txt
 server/node_modules/
 server/dist/
 server/.work/
